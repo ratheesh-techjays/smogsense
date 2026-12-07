@@ -1,0 +1,156 @@
+.wrap {
+  display: grid;
+  gap: var(--space-4);
+  box-shadow: var(--shadow-md);
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.head h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-lg);
+}
+
+.updating {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--color-primary);
+}
+
+.loading {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+}
+
+.loadingCol {
+  flex: 1;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.content {
+  display: grid;
+  gap: var(--space-4);
+  transition: opacity var(--duration-base) var(--ease);
+}
+
+.dim {
+  opacity: 0.55;
+}
+
+.hero {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+}
+
+.ringBox {
+  position: relative;
+  width: 110px;
+  height: 110px;
+  flex: none;
+}
+
+.ring {
+  width: 100%;
+  height: 100%;
+}
+
+.ringArc {
+  transition: stroke-dasharray var(--duration-slow) var(--ease);
+}
+
+.ringLabel {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.ringLabel strong {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+}
+
+.ringLabel span {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.heroText {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.good {
+  color: var(--color-success);
+}
+
+.range {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.stats {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.stats div {
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-muted);
+}
+
+.stats dt {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.stats dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.stats small {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  font-weight: var(--weight-regular);
+}
+
+.note {
+  display: flex;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-accent);
+}
+
+.assumptions {
+  font-size: var(--text-sm);
+}
+
+.assumptions summary {
+  cursor: pointer;
+  color: var(--color-primary);
+}
+
+.assumptions ul {
+  padding-left: var(--space-5);
+  color: var(--color-text-muted);
+}

@@ -1,0 +1,149 @@
+/*
+ * SmogSense design tokens — the single source of truth for colour, type, spacing,
+ * radius, elevation and motion. Components must only reference these variables.
+ */
+
+:root {
+  /* ---- Palette (light) ---- */
+  --color-bg: #f4f7f8;
+  --color-surface: #ffffff;
+  --color-surface-muted: #eef3f4;
+  --color-border: #d6e0e3;
+  --color-text: #0f2429;
+  --color-text-muted: #4b6268;
+  --color-text-inverse: #ffffff;
+
+  --color-primary: #0f766e;
+  --color-primary-hover: #0b5f58;
+  --color-primary-soft: #d5f0ec;
+  --color-accent: #b45309;
+  --color-focus: #2563eb;
+  --color-danger: #b91c1c;
+  --color-success: #15803d;
+
+  /* AQI scale — levels 0..5 (Good → Hazardous). Always paired with a text label. */
+  --aqi-0: #2e9d5b;
+  --aqi-1: #c9a400;
+  --aqi-2: #e07b00;
+  --aqi-3: #d6342c;
+  --aqi-4: #8e3ea8;
+  --aqi-5: #7a1f2b;
+  --aqi-0-soft: #dff3e6;
+  --aqi-1-soft: #fbf3cc;
+  --aqi-2-soft: #fde8cc;
+  --aqi-3-soft: #f9dbd9;
+  --aqi-4-soft: #eedcf4;
+  --aqi-5-soft: #f1d5d9;
+
+  /* Chart series — validated (CVD ΔE ≥ 20, contrast ≥ 3:1) with the dataviz validator */
+  --series-1: #2563eb;
+  --series-2: #0d9488;
+  --chart-grid: #e3e9eb;
+  --chart-ref: #94a3a8;
+
+  /* Surfaces with character */
+  --gradient-brand: linear-gradient(135deg, #0f766e 0%, #0e7490 55%, #1d4ed8 100%);
+  --gradient-sky: radial-gradient(1200px 400px at 10% -10%, rgb(13 148 136 / 0.12), transparent 60%),
+    radial-gradient(900px 400px at 100% 0%, rgb(37 99 235 / 0.10), transparent 60%);
+  --glass: rgb(255 255 255 / 0.72);
+  --skeleton-base: #e6edef;
+  --skeleton-shine: #f4f8f9;
+
+  /* Category accents for action groups */
+  --cat-routine: #0f766e;
+  --cat-indoor: #2563eb;
+  --cat-swap: #15803d;
+
+  /* ---- Typography ---- */
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, "Noto Sans",
+    "Noto Sans Devanagari", Roboto, sans-serif;
+  --font-display: "Plus Jakarta Sans", var(--font-sans);
+  --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-hero: clamp(2.75rem, 8vw, 4rem);
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 650;
+  --leading-tight: 1.2;
+  --leading-normal: 1.55;
+
+  /* ---- Spacing (4px scale) ---- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+
+  /* ---- Shape & elevation ---- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgb(15 36 41 / 0.06);
+  --shadow-md: 0 4px 16px rgb(15 36 41 / 0.08);
+  --shadow-lg: 0 18px 48px -12px rgb(15 36 41 / 0.18);
+  --shadow-glow: 0 0 0 4px rgb(13 148 136 / 0.15);
+
+  /* ---- Layout ---- */
+  --content-max: 1180px;
+  --gutter: var(--space-4);
+
+  /* ---- Motion ---- */
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 600ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-bg: #0c1719;
+    --color-surface: #132226;
+    --color-surface-muted: #1a2d32;
+    --color-border: #2a4147;
+    --color-text: #e6f0f1;
+    --color-text-muted: #9fb5ba;
+    --color-primary: #2dd4bf;
+    --color-primary-hover: #5eead4;
+    --color-primary-soft: #123c39;
+    --color-text-inverse: #04201d;
+    --color-focus: #60a5fa;
+    --aqi-0-soft: #12301f;
+    --aqi-1-soft: #2f2a0a;
+    --aqi-2-soft: #33230c;
+    --aqi-3-soft: #3a1513;
+    --aqi-4-soft: #2c1733;
+    --aqi-5-soft: #2e1116;
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
+    --shadow-md: 0 4px 16px rgb(0 0 0 / 0.35);
+    --shadow-lg: 0 18px 48px -12px rgb(0 0 0 / 0.6);
+    --series-1: #4f7cf0;
+    --series-2: #1aa391;
+    --chart-grid: #23383d;
+    --chart-ref: #5d7378;
+    --gradient-sky: radial-gradient(1200px 400px at 10% -10%, rgb(45 212 191 / 0.10), transparent 60%),
+      radial-gradient(900px 400px at 100% 0%, rgb(79 124 240 / 0.10), transparent 60%);
+    --glass: rgb(19 34 38 / 0.72);
+    --skeleton-base: #1a2d32;
+    --skeleton-shine: #243b41;
+    color-scheme: dark;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+  }
+}

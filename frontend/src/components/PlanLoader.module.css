@@ -1,0 +1,164 @@
+.overlay {
+  min-height: min(78vh, 760px);
+  display: grid;
+  place-items: center;
+  padding: var(--space-5) 0;
+}
+
+.panel {
+  width: min(560px, 100%);
+  display: grid;
+  gap: var(--space-4);
+  justify-items: center;
+  text-align: center;
+  padding: var(--space-6) var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-lg);
+}
+
+.panel > ol {
+  justify-self: stretch;
+  text-align: left;
+}
+
+/* ---- smog-clearing animation ---- */
+.scene {
+  position: relative;
+  width: 168px;
+  height: 168px;
+  display: grid;
+  place-items: center;
+}
+
+.halo {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--color-primary-soft) 0%, transparent 70%);
+  animation: breathe 3.2s var(--ease) infinite;
+}
+
+.ring {
+  position: absolute;
+  inset: 22px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  border-top-color: var(--series-2);
+  border-right-color: var(--series-1);
+  animation: spin 1.6s linear infinite;
+}
+
+.core {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: var(--gradient-brand);
+  color: #fff;
+  box-shadow: var(--shadow-lg);
+  animation: breathe 3.2s var(--ease) infinite;
+}
+
+/* grey "smog" particles drift outward and fade: the air clears around the lungs */
+.particle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--size);
+  height: var(--size);
+  margin: calc(var(--size) / -2);
+  border-radius: 50%;
+  background: var(--chart-ref);
+  opacity: 0;
+  animation: drift 2.8s var(--ease) var(--delay) infinite;
+}
+
+@keyframes drift {
+  0% {
+    transform: rotate(var(--angle)) translateX(30px) scale(1);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: rotate(var(--angle)) translateX(88px) scale(0.3);
+    opacity: 0;
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(0.94);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+.title {
+  font-size: var(--text-xl);
+}
+
+.sub {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  margin-top: calc(var(--space-3) * -1);
+}
+
+.bar {
+  justify-self: stretch;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-muted);
+  overflow: hidden;
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--series-2), var(--series-1));
+  background-size: 200% 100%;
+  animation: shimmer-bar 1.6s linear infinite;
+  transition: width var(--duration-slow) var(--ease);
+}
+
+@keyframes shimmer-bar {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+.tip {
+  justify-self: stretch;
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+  text-align: left;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-muted);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  animation: fade-up var(--duration-slow) var(--ease) both;
+  min-height: 4.5em;
+}
+
+.tip svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--color-primary);
+}
+
+.tip strong {
+  color: var(--color-text);
+}

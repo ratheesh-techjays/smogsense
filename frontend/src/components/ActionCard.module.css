@@ -1,0 +1,126 @@
+.card {
+  --cat: var(--cat-routine);
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--cat);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  transition: box-shadow var(--duration-fast) var(--ease);
+}
+
+.card[data-category="indoor"] {
+  --cat: var(--cat-indoor);
+}
+
+.card[data-category="swap"] {
+  --cat: var(--cat-swap);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.card {
+  transition: box-shadow var(--duration-fast) var(--ease), transform var(--duration-fast) var(--ease),
+    background var(--duration-fast) var(--ease);
+}
+
+.selected {
+  box-shadow: 0 0 0 2px var(--cat), var(--shadow-md);
+  background: linear-gradient(180deg, var(--color-primary-soft), var(--color-surface) 60%);
+}
+
+.catIcon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-muted);
+  color: var(--cat);
+}
+
+.most {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  color: var(--color-accent);
+}
+
+.top {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.check {
+  width: 22px;
+  height: 22px;
+  margin-top: 4px;
+  flex: none;
+  accent-color: var(--cat);
+  cursor: pointer;
+}
+
+.title {
+  font-weight: var(--weight-bold);
+  cursor: pointer;
+  flex: 1;
+}
+
+.priority {
+  flex: none;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-text-inverse);
+}
+
+.why {
+  font-weight: var(--weight-medium);
+}
+
+.badges {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.badges li {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  padding: 3px var(--space-2);
+  border-radius: var(--radius-pill);
+}
+
+.health {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.planet {
+  background: var(--aqi-0-soft);
+  color: var(--color-success);
+}
+
+.cost {
+  background: var(--color-surface-muted);
+  color: var(--color-text-muted);
+}
+
+.effort {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  text-transform: capitalize;
+}

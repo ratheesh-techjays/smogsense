@@ -1,0 +1,44 @@
+[project]
+name = "smogsense-backend"
+version = "0.1.0"
+description = "SmogSense backend: GenAI assistant for winter smog and urban air pollution"
+authors = [
+    { name = "Ratheesh K", email = "ratheesh.karnan@techjays.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.165",
+    "google-adk>=2.16",
+    "httpx>=0.29.0",
+    "pydantic-settings>=2.16.4",
+    "uvicorn[standard]>=0.55.0",
+]
+
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "smogsense"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "respx>=0.23.1",
+    "ruff>=0.17.6",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "SIM"]
+ignore = ["S101"]

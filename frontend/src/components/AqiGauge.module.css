@@ -1,0 +1,45 @@
+.wrap {
+  margin: 0;
+  position: relative;
+  width: min(240px, 100%);
+}
+
+.svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.needle {
+  transform-origin: 100px 96px;
+  animation: sweep var(--duration-slow) var(--ease-spring) both;
+}
+
+@keyframes sweep {
+  from {
+    transform: rotate(-90deg);
+  }
+}
+
+.value {
+  position: absolute;
+  inset: auto 0 -8px 0;
+  display: grid;
+  justify-items: center;
+  line-height: 1;
+}
+
+.number {
+  font-family: var(--font-display);
+  font-size: var(--text-hero);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-shadow: 0 2px 0 var(--color-surface);
+}
+
+.unit {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
